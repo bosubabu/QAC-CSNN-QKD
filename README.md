@@ -47,3 +47,18 @@ QAC-CSNN-QKD/
 ├── run_experiments.py             # 30-seed Monte Carlo campaign runner
 ├── generate_figures.py            # Automated 300-DPI figure generator
 └── requirements.txt               # Cross-platform Python dependencies
+
+
+
+
+
+
+
+
+Reviewer Quickstart1. Clone & Install DependenciesBashgit clone [https://github.com/bosubabu/QAC-CSNN-QKD.git](https://github.com/bosubabu/QAC-CSNN-QKD.git)
+cd QAC-CSNN-QKD
+pip install -r requirements.txt
+2. Verify the Physics & Model Test SuiteRun the automated verification suite (validates Bell-state orthogonality, Kraus CPTP completeness, singular-safe Hermitian Uhlmann fidelity, PyTorch CSNN convergence, Cascade backtracking + BICONF, and 30-seed statistical significance):Bashpytest tests/ -v
+Expected output: 9 passed with zero warnings.3. Reproduce Full 30-Seed Monte Carlo Results & FiguresBashpython run_experiments.py
+python generate_figures.py
+Outputs are written directly to results/*.csv and figures/*.png.Empirical Summary (30 Monte Carlo Seeds, 80%–100% Transmission Integrity)ProtocolMean State FidelityMean QBER (%)Session Behavior at 80% TransmittanceQAC-CSNN (Proposed)0.9799 – 0.99300.91% – 1.01%Passes $F \ge 0.95$ gate & $<1.5\%$ QBER limitTwo-Way SDCDegraded ($T^2$ loss)$>5.0\%$100% session abort due to quadratic round-trip lossEPP + QNN (BBPSSW)High (post-selected)Low50% capacity loss from 2-for-1 ancilla consumptionDI-QSDC (CHSH)ModerateElevated25% qubit overhead for live CHSH Bell estimationPaired Student's $t$-tests confirm statistically significant improvements across all baselines ($p < 10^{-16}$ on state fidelity; $p < 10^{-25}$ on channel capacity and key extraction success rate).
